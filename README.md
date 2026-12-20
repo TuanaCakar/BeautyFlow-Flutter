@@ -77,4 +77,14 @@ Gerçek ödeme işlemi içermemektedir.
 
 Tuana Çakar
 
-Yönetim Bilişim Sistemleri
+Yönetim Bilişim Sistemleri## Kullanılan Teknolojiler ve Sürüm Bilgileri
+
+- Flutter: 3.50.3 (Stable)
+- Dart: 3.14.3
+- DevTools: 2.61.0
+- Visual Studio Code
+
+## GridView Kullanımı
+
+Ürünler GridView yapısı kullanılarak iki sütunlu
+kartlar halinde listelenmektedir.

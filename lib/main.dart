@@ -87,33 +87,43 @@ class HomePage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 15),
-          productCard(
-            context,
-            'Nemlendirici Krem',
-            'Cilt Bakımı',
-            '450 TL',
-            Icons.water_drop_outlined,
-          ),
-          productCard(
-            context,
-            'Mat Ruj',
-            'Makyaj',
-            '320 TL',
-            Icons.favorite_outline,
-          ),
-          productCard(
-            context,
-            'Gül Parfümü',
-            'Parfüm',
-            '850 TL',
-            Icons.local_florist_outlined,
-          ),
-          productCard(
-            context,
-            'C Vitamini Serumu',
-            'Cilt Bakımı',
-            '590 TL',
-            Icons.spa_outlined,
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            mainAxisExtent: 190,
+            children: [
+              productCard(
+                context,
+                'Nemlendirici Krem',
+                'Cilt Bakımı',
+                '450 TL',
+                Icons.water_drop_outlined,
+              ),
+              productCard(
+                context,
+                'Mat Ruj',
+                'Makyaj',
+                '320 TL',
+                Icons.favorite_outline,
+              ),
+              productCard(
+                context,
+                'Gül Parfümü',
+                'Parfüm',
+                '850 TL',
+                Icons.local_florist_outlined,
+              ),
+              productCard(
+                context,
+                'C Vitamini Serumu',
+                'Cilt Bakımı',
+                '590 TL',
+                Icons.spa_outlined,
+              ),
+            ],
           ),
         ],
       ),
@@ -129,44 +139,9 @@ class HomePage extends StatelessWidget {
   ) {
     return Card(
       color: Colors.white,
-      margin: const EdgeInsets.only(bottom: 15),
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(16),
-        leading: Container(
-          width: 60,
-          height: 60,
-          decoration: BoxDecoration(
-            color: const Color(0xFFF4DCE3),
-            borderRadius: BorderRadius.circular(15),
-          ),
-          child: Icon(
-            icon,
-            size: 32,
-            color: const Color(0xFFB76E85),
-          ),
-        ),
-        title: Text(
-          name,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(category),
-            const SizedBox(height: 8),
-            Text(
-              price,
-              style: const TextStyle(
-                color: Color(0xFFB76E85),
-                fontWeight: FontWeight.bold,
-                fontSize: 17,
-              ),
-            ),
-          ],
-        ),
-        trailing: const Icon(Icons.chevron_right),
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         onTap: () {
           Navigator.push(
             context,
@@ -180,6 +155,24 @@ class HomePage extends StatelessWidget {
             ),
           );
         },
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 40, color: const Color(0xFFB76E85)),
+              const SizedBox(height: 8),
+              Text(name, textAlign: TextAlign.center, maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 4),
+              Text(category, maxLines: 1, overflow: TextOverflow.ellipsis),
+              const SizedBox(height: 8),
+              Text(price, style: const TextStyle(color: Color(0xFFB76E85),
+                fontWeight: FontWeight.bold, fontSize: 17)),
+            ],
+          ),
+        ),
       ),
     );
   }
